@@ -6,8 +6,6 @@ The task is to build a light tracker/scanner. An RC servo carries two LDRs and t
 
 ![Full setup:](docs/monster1.jpg)
 
-![The Monster can "Will add unwanted noise to your signal but you do you"](docs/monster2.jpg)
-
 ### Hardware
 
 - Arduino Uno (powered over USB)
