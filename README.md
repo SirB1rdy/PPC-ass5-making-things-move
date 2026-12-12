@@ -27,14 +27,6 @@ This means one analog pin is enough to tell which side is brighter. It answers t
 
 ## Code: [`ArduinoPWM.ino`](ArduinoPWM.ino)
 
-```cpp
-target = map(analogRead(A0), 0, 1023, 0, 180);   // light ratio -> servo angle
-current = s.read();
-current += max(-1, min(1, target - current));    // move at most 1° per step
-s.write(current);
-delay(10);
-```
-
 1. The program reads the divider on **A0** (0–1023).
 2. `map()` converts that reading to a target angle of 0–180°.
 3. The servo does not jump straight to the target. Each loop it moves **at most 1°** toward it, with a 10 ms delay between steps. This smooths out noisy LDR readings and stops the servo from snapping around. It also limits the current peaks that can reset the Arduino when the servo is powered from the board.
